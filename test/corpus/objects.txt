@@ -1,0 +1,107 @@
+==================
+Object with code block
+==================
+
+object "Contract" {
+    code {
+        let size := datasize("runtime")
+        datacopy(0, dataoffset("runtime"), size)
+        return(0, size)
+    }
+}
+
+---
+
+(source_file
+  (object
+    (stringLiteral)
+    (code
+      (block
+        (statement
+          (variableDeclaration
+            (typedIdentifierList
+              (identifier))
+            (expression
+              (functionCall
+                (identifier)
+                (expression
+                  (literal
+                    (stringLiteral)))))))
+        (statement
+          (expression
+            (functionCall
+              (identifier)
+              (expression
+                (literal
+                  (numberLiteral
+                    (decimalNumber))))
+              (expression
+                (functionCall
+                  (identifier)
+                  (expression
+                    (literal
+                      (stringLiteral)))))
+              (expression
+                (identifier)))))
+        (statement
+          (expression
+            (functionCall
+              (identifier)
+              (expression
+                (literal
+                  (numberLiteral
+                    (decimalNumber))))
+              (expression
+                (identifier)))))))))
+
+==================
+Nested object and data
+==================
+
+object "Token" {
+    code { }
+    object "runtime" {
+        code { }
+    }
+    data "Metadata" hex"4123"
+    data "name" "Token"
+}
+
+---
+
+(source_file
+  (object
+    (stringLiteral)
+    (code
+      (block))
+    (object
+      (stringLiteral)
+      (code
+        (block)))
+    (data
+      (stringLiteral)
+      (hexLiteral))
+    (data
+      (stringLiteral)
+      (stringLiteral))))
+
+==================
+Comments
+==================
+
+// line comment
+object "A" {
+    /* block
+     * comment */
+    code { }
+}
+
+---
+
+(source_file
+  (comment)
+  (object
+    (stringLiteral)
+    (comment)
+    (code
+      (block))))

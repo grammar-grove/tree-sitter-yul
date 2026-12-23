@@ -1,0 +1,28 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "yul",
+      "camelcase": "Yul",
+      "scope": "source.yul",
+      "path": ".",
+      "file-types": ["yul"],
+      "tags": "queries/tags.scm",
+      "injection-regex": "^yul$"
+    }
+  ],
+  "metadata": {
+    "version": "2.0.2",
+    "license": "ISC AND MIT",
+    "description": "Yul grammar for tree-sitter",
+    "authors": [
+      {
+        "name": "Emil Bay",
+        "email": "github@tixz.dk"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/grammar-grove/tree-sitter-yul"
+    }
+  }
+}

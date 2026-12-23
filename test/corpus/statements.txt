@@ -1,0 +1,289 @@
+==================
+Function definition with typed parameters and returns
+==================
+
+object "A" {
+    code {
+        function add3(a: u256, b, c) -> sum: u256, carry {
+            sum := add(a, add(b, c))
+            leave
+        }
+    }
+}
+
+---
+
+(source_file
+  (object
+    (stringLiteral)
+    (code
+      (block
+        (statement
+          (functionDefinition
+            (identifier)
+            (typedIdentifierList
+              (identifier)
+              (typeName
+                (identifier))
+              (identifier)
+              (identifier))
+            (typedIdentifierList
+              (identifier)
+              (typeName
+                (identifier))
+              (identifier))))
+        (statement
+          (block
+            (statement
+              (assignment
+                (identifierList
+                  (identifier))
+                (expression
+                  (functionCall
+                    (identifier)
+                    (expression
+                      (identifier))
+                    (expression
+                      (functionCall
+                        (identifier)
+                        (expression
+                          (identifier))
+                        (expression
+                          (identifier))))))))
+            (statement
+              (leave))))))))
+
+==================
+Variable declarations and multiple assignment
+==================
+
+object "A" {
+    code {
+        let x
+        let y := 0x2a
+        let a, b := f()
+        a, b := f()
+    }
+}
+
+---
+
+(source_file
+  (object
+    (stringLiteral)
+    (code
+      (block
+        (statement
+          (variableDeclaration
+            (typedIdentifierList
+              (identifier))))
+        (statement
+          (variableDeclaration
+            (typedIdentifierList
+              (identifier))
+            (expression
+              (literal
+                (numberLiteral
+                  (hexNumber))))))
+        (statement
+          (variableDeclaration
+            (typedIdentifierList
+              (identifier)
+              (identifier))
+            (expression
+              (functionCall
+                (identifier)))))
+        (statement
+          (assignment
+            (identifierList
+              (identifier)
+              (identifier))
+            (expression
+              (functionCall
+                (identifier)))))))))
+
+==================
+If, switch and for loop
+==================
+
+object "A" {
+    code {
+        if lt(x, 10) { x := 0 }
+        switch x
+        case 0 { revert(0, 0) }
+        case "a" { }
+        default { sstore(x, true) }
+        for { let i := 0 } lt(i, 10) { i := add(i, 1) } {
+            if eq(i, 2) { continue }
+            break
+        }
+    }
+}
+
+---
+
+(source_file
+  (object
+    (stringLiteral)
+    (code
+      (block
+        (statement
+          (if
+            (expression
+              (functionCall
+                (identifier)
+                (expression
+                  (identifier))
+                (expression
+                  (literal
+                    (numberLiteral
+                      (decimalNumber))))))
+            (block
+              (statement
+                (assignment
+                  (identifierList
+                    (identifier))
+                  (expression
+                    (literal
+                      (numberLiteral
+                        (decimalNumber)))))))))
+        (statement
+          (switch
+            (expression
+              (identifier))
+            (case
+              (literal
+                (numberLiteral
+                  (decimalNumber)))
+              (block
+                (statement
+                  (expression
+                    (functionCall
+                      (identifier)
+                      (expression
+                        (literal
+                          (numberLiteral
+                            (decimalNumber))))
+                      (expression
+                        (literal
+                          (numberLiteral
+                            (decimalNumber)))))))))
+            (case
+              (literal
+                (stringLiteral))
+              (block))
+            (default
+              (block
+                (statement
+                  (expression
+                    (functionCall
+                      (identifier)
+                      (expression
+                        (identifier))
+                      (expression
+                        (literal
+                          (trueLiteral))))))))))
+        (statement
+          (forLoop
+            (block
+              (statement
+                (variableDeclaration
+                  (typedIdentifierList
+                    (identifier))
+                  (expression
+                    (literal
+                      (numberLiteral
+                        (decimalNumber)))))))
+            (expression
+              (functionCall
+                (identifier)
+                (expression
+                  (identifier))
+                (expression
+                  (literal
+                    (numberLiteral
+                      (decimalNumber))))))
+            (block
+              (statement
+                (assignment
+                  (identifierList
+                    (identifier))
+                  (expression
+                    (functionCall
+                      (identifier)
+                      (expression
+                        (identifier))
+                      (expression
+                        (literal
+                          (numberLiteral
+                            (decimalNumber)))))))))
+            (block
+              (statement
+                (if
+                  (expression
+                    (functionCall
+                      (identifier)
+                      (expression
+                        (identifier))
+                      (expression
+                        (literal
+                          (numberLiteral
+                            (decimalNumber))))))
+                  (block
+                    (statement
+                      (breakContinue)))))
+              (statement
+                (breakContinue)))))))))
+
+==================
+Typed literals
+==================
+
+object "A" {
+    code {
+        let t := true:bool
+        let f := false
+        let s := "text":u256
+        let h := hex"00ff"
+    }
+}
+
+---
+
+(source_file
+  (object
+    (stringLiteral)
+    (code
+      (block
+        (statement
+          (variableDeclaration
+            (typedIdentifierList
+              (identifier))
+            (expression
+              (literal
+                (trueLiteral)
+                (typeName
+                  (identifier))))))
+        (statement
+          (variableDeclaration
+            (typedIdentifierList
+              (identifier))
+            (expression
+              (literal
+                (falseLiteral)))))
+        (statement
+          (variableDeclaration
+            (typedIdentifierList
+              (identifier))
+            (expression
+              (literal
+                (stringLiteral)
+                (typeName
+                  (identifier))))))
+        (statement
+          (variableDeclaration
+            (typedIdentifierList
+              (identifier))
+            (expression
+              (literal
+                (hexLiteral)))))))))
