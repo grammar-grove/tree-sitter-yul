@@ -1,0 +1,34 @@
+====================
+Block comments with runs of asterisks
+====================
+
+/**/
+/***/
+/* a **/
+object "A" {
+    code { /* b * / **/ }
+}
+
+---
+
+(source_file
+  (comment)
+  (comment)
+  (comment)
+  (object
+    (stringLiteral)
+    (code
+      (block
+        (comment)))))
+
+====================
+Unterminated block comment ending in asterisks
+:error
+====================
+
+object "A" {
+    code { }
+}
+/* a **
+
+---

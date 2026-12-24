@@ -77,6 +77,6 @@ module.exports = grammar({
     falseLiteral: (_$) => "false",
     hexNumber: (_$) => /0x[0-9a-fA-F]+/,
     decimalNumber: (_$) => /[0-9]+/,
-    comment: (_$) => token(choice(seq("//", /.*/), seq("/*", /[^*]*\*+([^/*][^*]*\*+)*/, "/"))),
+    comment: (_$) => token(choice(seq("//", /.*/), seq("/*", /([^*]|\*+[^*/])*\*+/, "/"))),
   },
 });

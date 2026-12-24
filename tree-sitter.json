@@ -12,7 +12,7 @@
     }
   ],
   "metadata": {
-    "version": "3.0.1",
+    "version": "3.0.2",
     "license": "ISC AND MIT",
     "description": "Yul grammar for tree-sitter",
     "authors": [
