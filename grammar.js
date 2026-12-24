@@ -40,6 +40,7 @@ module.exports = grammar({
         field("parameters", optional($.typedIdentifierList)),
         ")",
         optional(seq("->", field("returns", $.typedIdentifierList))),
+        field("body", $.block),
       ),
     variableDeclaration: ($) =>
       seq("let", field("left", $.typedIdentifierList), optional(seq(":=", field("right", $.expression)))),

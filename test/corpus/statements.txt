@@ -31,27 +31,26 @@ object "A" {
               (identifier)
               (typeName
                 (identifier))
-              (identifier))))
-        (statement
-          (block
-            (statement
-              (assignment
-                (identifierList
-                  (identifier))
-                (expression
-                  (functionCall
-                    (identifier)
-                    (expression
-                      (identifier))
-                    (expression
-                      (functionCall
-                        (identifier)
-                        (expression
-                          (identifier))
-                        (expression
-                          (identifier))))))))
-            (statement
-              (leave))))))))
+              (identifier))
+            (block
+              (statement
+                (assignment
+                  (identifierList
+                    (identifier))
+                  (expression
+                    (functionCall
+                      (identifier)
+                      (expression
+                        (identifier))
+                      (expression
+                        (functionCall
+                          (identifier)
+                          (expression
+                            (identifier))
+                          (expression
+                            (identifier))))))))
+              (statement
+                (leave)))))))))
 
 ==================
 Variable declarations and multiple assignment
