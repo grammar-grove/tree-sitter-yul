@@ -10,6 +10,11 @@ A [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar for Yul, mai
 Forked from [emilbayes/tree-sitter-yul](https://github.com/emilbayes/tree-sitter-yul) and detached from its fork network. Upstream changes are
 merged in by hand; the [polyrepo](https://github.com/grammar-grove/polyrepo) records the last synced commit.
 
+## Limitations
+
+- Source templates, with `{{NAME}}` placeholders or `<!-- @include -->` lines, are not Yul and give errors. So does the
+  solc "Optimized IR:" banner: strip it first.
+
 ## Use
 
 This grammar is consumed by [tree-sitter-language-pack](https://github.com/xberg-io/tree-sitter-language-pack), which

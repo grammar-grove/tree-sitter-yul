@@ -3,8 +3,7 @@ module.exports = grammar({
   name: "yul",
   extras: ($) => [$.comment, /[\s\uFEFF\u2060\u200B\u00A0]/],
   rules: {
-    // TODO: add the actual grammar rules
-    source_file: ($) => repeat1($.object),
+    source_file: ($) => choice(repeat1($.object), $.block),
 
     object: ($) =>
       seq(
@@ -71,8 +70,8 @@ module.exports = grammar({
         optional(seq(":", $.typeName)),
       ),
     numberLiteral: ($) => choice($.hexNumber, $.decimalNumber),
-    hexLiteral: (_$) => /hex("([0-9a-fA-F]{2})*"|'([0-9a-fA-F]{2})*')/,
-    stringLiteral: (_$) => /"([^"\r\n\\]|\\.)*"/,
+    hexLiteral: (_$) => /hex("([0-9a-fA-F]{2}(_?[0-9a-fA-F]{2})*)?"|'([0-9a-fA-F]{2}(_?[0-9a-fA-F]{2})*)?')/,
+    stringLiteral: (_$) => /"([^"\r\n\\]|\\.)*"|'([^'\r\n\\]|\\.)*'/,
     trueLiteral: (_$) => "true",
     falseLiteral: (_$) => "false",
     hexNumber: (_$) => /0x[0-9a-fA-F]+/,

@@ -386,6 +386,10 @@
       "required": true,
       "types": [
         {
+          "type": "block",
+          "named": true
+        },
+        {
           "type": "object",
           "named": true
         }

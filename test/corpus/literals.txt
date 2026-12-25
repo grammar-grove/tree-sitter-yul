@@ -1,0 +1,47 @@
+==================
+Code block without an object
+==================
+
+{
+  let x := 1
+}
+
+---
+
+(source_file
+  (block
+    (statement
+      (variableDeclaration
+        (typedIdentifierList
+          (identifier))
+        (expression
+          (literal
+            (numberLiteral
+              (decimalNumber))))))))
+
+==================
+Single-quoted strings and hex strings with underscores
+==================
+
+object 'A' {
+  code { let x := '1234' }
+  data 'B' hex"00_ff"
+}
+
+---
+
+(source_file
+  (object
+    (stringLiteral)
+    (code
+      (block
+        (statement
+          (variableDeclaration
+            (typedIdentifierList
+              (identifier))
+            (expression
+              (literal
+                (stringLiteral)))))))
+    (data
+      (stringLiteral)
+      (hexLiteral))))
